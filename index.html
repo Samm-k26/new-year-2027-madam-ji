@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="A personalized interactive New Year 2027 starry-night surprise for My Madam Ji, from Samyak ❤️." />
-  <title>Happy New Year 2027, My Madam Ji</title>
+  <meta name="description" content="A personalized interactive New Year 2027 starry-night surprise for Madam Ji, from Samyak ❤️." />
+  <title>Happy New Year 2027, Madam Ji</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1428'/%3E%3Cpath d='M32 10l5.4 16.6L54 32l-16.6 5.4L32 54l-5.4-16.6L10 32l16.6-5.4z' fill='%23f2c66d'/%3E%3C/svg%3E" />
   <style>
     /* ============================================================
@@ -1026,7 +1026,7 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(396px, calc(100vw - 32px));
+      width: min(414px, calc(100vw - 28px));
       transform: translate(-50%, -44%) scale(0.9);
       opacity: 0;
       pointer-events: none;
@@ -1039,7 +1039,7 @@
       z-index: 6;
       text-align: center;
       transition: opacity 0.65s var(--ease-silk) 0.45s, transform 0.7s var(--ease-silk) 0.45s;
-      max-height: 312px;
+      max-height: 350px;
       overflow-y: auto;
     }
 
@@ -1060,15 +1060,15 @@
     .door-msg-body {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
-      line-height: 1.46;
+      font-size: clamp(0.9rem, 3.6vw, 0.99rem);
+      line-height: 1.42;
       color: #2b1d0b;
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
 
     .door-msg-sign {
-      margin: 0.72rem 0 0;
+      margin: 0.6rem 0 0;
       font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -1908,7 +1908,7 @@
         <div class="screen-inner">
           <div class="screen-header">
             <p class="eyebrow">New Year &bull; 2027</p>
-            <h1 id="s1-heading">My Madam Ji, tumhare liye</h1>
+            <h1 id="s1-heading">Madam Ji, tumhare liye</h1>
           </div>
 
           <div class="envelope-stage">
@@ -1917,7 +1917,7 @@
               <span class="env-back"></span>
               <span class="env-letter">
                 <span class="env-letter-eyebrow">2027</span>
-                <span class="env-letter-text">A little midnight<br/>journey awaits you</span>
+                <span class="env-letter-text">A quiet little wish<br/>for your 2027</span>
                 <span id="s1-letter-from" class="env-letter-from"></span>
               </span>
               <span class="env-pocket"></span>
@@ -2014,7 +2014,7 @@
         <div class="screen-inner">
           <div class="screen-header">
             <p class="eyebrow">Har Taare Mein Yaad</p>
-            <h2>Our Constellation</h2>
+            <h2>Taaron Wali Yaadein</h2>
             <p class="subtitle">Tap each of the 5 glowing stars to unlock a memory.</p>
           </div>
 
@@ -2048,7 +2048,7 @@
           <div class="screen-header">
             <p class="eyebrow">Jugnu Pakdo</p>
             <h2>Catch 5 Fireflies</h2>
-            <p class="subtitle">Tap the glowing fireflies drifting around the jar to discover what makes you special.</p>
+            <p class="subtitle">Tap the 5 glowing fireflies drifting around the jar to read what I really admire about you.</p>
           </div>
 
           <div id="firefly-stage" class="firefly-stage" aria-label="Firefly catching jar">
@@ -2148,8 +2148,8 @@
         <div class="screen-inner">
           <div class="screen-header">
             <p class="eyebrow">Hamare Vaade</p>
-            <h2>Our 2027 Promises</h2>
-            <p class="subtitle">Read theirs, write yours, and keep this card forever.</p>
+            <h2>Ek Chhota Sa Vaada</h2>
+            <p class="subtitle">Meri taraf se ek honest vaada — aur neeche aapke liye ek jagah, bina kisi pressure ke.</p>
           </div>
 
           <article id="reply-card" class="vaada-card">
@@ -2160,7 +2160,7 @@
             <div class="vaada-divider" aria-hidden="true">&#10022;</div>
 
             <label id="s8-recipient-promise-label" for="input-reply-promise" class="vaada-block-label" style="display:block;">Your Promise</label>
-            <textarea id="input-reply-promise" class="reply-textarea" maxlength="240" placeholder="Write your own New Year 2027 promise here..."></textarea>
+            <textarea id="input-reply-promise" class="reply-textarea" maxlength="240" placeholder="Koi jaldi nahi hai — jo dil mein ho ek line likh sakti ho..."></textarea>
           </article>
 
           <div class="vaada-actions">
@@ -2236,25 +2236,25 @@
       ];
 
       const SURPRISE_DATA = {
-        to: 'My Madam Ji',
+        to: 'Madam Ji',
         from: 'Samyak ❤️',
-        msg: 'Thank you for making every ordinary day feel warm, bright, and special. Stepping into 2027 feels so peaceful knowing I get to walk into a brand new year with you, My Madam Ji.\n\nMay this new year bring you endless smiles, calm mornings, big wins, and every little happiness your heart wishes for.',
-        promise: 'I promise to always stand by you, listen to every little thing you say, make you smile on tough days, and treasure every moment with you in 2027.',
+        msg: 'Madam Ji, koi bada speech nahi hai — bas itna ki 2026 mein jitni bhi baatein aapse hui, unhone mere kaafi dino ko better bana diya. Aapko pata hai main aapko like karta hoon, aur mujhe koi jaldi bhi nahi hai; aapka comfort aur aapki smile mere liye sabse pehle aate hain.\n\nBas itni si dua hai ki 2027 aapke liye sukoon, hassi aur dher saari khushiyan le kar aaye — aur shayad thodi si aur baatein humare beech bhi.',
+        promise: 'I promise to respect your space and your pace, stay honest about what I feel, never rush you, and still quietly wish the very best for you in 2027.',
         wa: '',
         theme: 'midnight-gold',
         memories: [
-          'Every single time we talked and hours quietly turned into minutes.',
-          'All the laughs we shared that turned ordinary days into my favourite memories.',
-          'That calm feeling whenever I hear your voice or see your message pop up.',
-          'The late-night conversations that stayed on my mind long after saying goodnight.',
-          'Every little moment that made this entire year brighter simply because of you.'
+          'Woh pehli achhi si baat, jiske baad pata hi nahi chala time kaise nikal gaya.',
+          'Aapki chhoti-chhoti baatein aur reactions jo bina koshish ke face pe smile le aate hain.',
+          'Har woh din jab aapka ek simple sa message poore mood ko light kar deta tha.',
+          'Thodi bahut masti aur honest baatein, jo kaafi der tak yaad reh jaati hain.',
+          'Iss poore saal mein aapko jaanne ka mauka mila — yahi meri favourite baat rahi.'
         ],
         likes: [
-          'That smile of yours — it honestly fixes even my heaviest days.',
-          'How genuinely caring and warm-hearted you are with everyone you love.',
-          'Your laugh, because it makes everything around you feel lighter.',
-          'The calm, honest energy you bring every single time we talk.',
-          'Simply being you, My Madam Ji — effortlessly special in every way.'
+          'Aapki smile — genuinely, bina filter ke sabse achhi lagti hai.',
+          'Aapka nature — jitni kind aur thoughtful aap ho, woh aajkal rare hai.',
+          'Aapka straight-forward hona — jo dil mein hota hai, bina drama ke bol deti ho.',
+          'Woh calm si vibe jo aapke saath baat karke automatically aa jaati hai.',
+          'Aap jaise ho bilkul waise hi — aur haan, thoda sa wait karwana bhi suit karta hai.'
         ]
       };
 
@@ -2608,7 +2608,7 @@
         }
       }
 
-      /* Optional URL param override (defaults straight to My Madam Ji & Samyak ❤️) */
+      /* Optional URL param override (defaults straight to Madam Ji & Samyak ❤️) */
       function parseSurpriseData() {
         const params = new URLSearchParams(window.location.search);
         const theme = THEMES[params.get('theme')] ? params.get('theme') : SURPRISE_DATA.theme;
@@ -2785,11 +2785,11 @@
         $('lantern-promise-text').textContent = surprise.promise;
         // Screen 7
         $('s7-recipient').textContent = surprise.to;
-        $('s7-sender').textContent = `With love, ${surprise.from}`;
+        $('s7-sender').textContent = `Warmly, ${surprise.from}`;
         // Screen 8
         $('s8-sender-promise-label').textContent = `${surprise.from}'s Promise`;
         $('s8-sender-promise').textContent = `"${surprise.promise}"`;
-        $('s8-recipient-promise-label').textContent = `${surprise.to}'s Promise`;
+        $('s8-recipient-promise-label').textContent = `${surprise.to}'s Reply (Optional)`;
       }
 
       function resetExperienceState() {
@@ -3743,7 +3743,7 @@
         const reply = ($('input-reply-promise').value || '').trim();
         const promisePart = reply
           ? `My New Year 2027 Promise:\n"${reply}"`
-          : `I loved every bit of your surprise!`;
+          : `Thank you for this New Year wish, ${surprise.from}!`;
         const text =
           `Happy New Year 2027, ${surprise.from}! \u2728\n\n` +
           `Your Promise:\n"${surprise.promise}"\n\n` +
@@ -3888,10 +3888,10 @@
 
         // Recipient promise block
         const replyVal = ($('input-reply-promise').value || '').trim() ||
-          'To treasure the little moments and make 2027 unforgettable together.';
+          'Wishing you a calm, bright, and genuinely happy 2027.';
         ctx.fillStyle = theme.accentSoft;
         ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-        ctx.fillText(`${surprise.to.toUpperCase()}'S PROMISE`, 540, y);
+        ctx.fillText(`${surprise.to.toUpperCase()}'S NOTE`, 540, y);
         y += 58;
 
         ctx.fillStyle = theme.text;
@@ -3906,7 +3906,7 @@
         ctx.fillStyle = theme.muted;
         ctx.globalAlpha = 0.72;
         ctx.font = '500 22px system-ui, -apple-system, sans-serif';
-        ctx.fillText('Happy New Year 2027  \u2022  With love, ' + surprise.from, 540, 1212);
+        ctx.fillText('Happy New Year 2027  \u2022  Warmly, ' + surprise.from, 540, 1212);
         ctx.globalAlpha = 1;
 
         const fileName = `new-year-2027-vaada.png`;
