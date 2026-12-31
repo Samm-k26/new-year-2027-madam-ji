@@ -1873,6 +1873,7 @@
   </style>
 </head>
 <body>
+  <audio id="bg-music" loop preload="auto" playsinline></audio>
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
@@ -2279,6 +2280,12 @@
       let musicLoopTimer = null;
       let musicPlaying = false;
       let musicBarIndex = 0;
+      let bgAudio = null;
+      let usingMp3 = false;
+      let mp3Failed = false;
+      let mp3FadeTimer = null;
+      let mp3StartAt = 0;
+      const MP3_TARGET_VOL = 0.58;
       let toastTimer = null;
 
       // Screen interaction trackers
@@ -2517,12 +2524,35 @@
         });
       }
 
-      function startBgMusicLoop() {
+      function getMusicConfig() {
+        const params = new URLSearchParams(window.location.search);
+        const rawMusic = (params.get('music') || '').trim();
+        let src = './music.mp3';
+        if (rawMusic && (/^https?:\/\//i.test(rawMusic) || /^\.\.?\//.test(rawMusic))) {
+          src = rawMusic;
+        }
+        const rawStart = parseFloat(params.get('start') || '0');
+        const startAt = Number.isFinite(rawStart) && rawStart > 0 ? rawStart : 0;
+        return { src, startAt };
+      }
+
+      function stopSynthLoop() {
+        clearInterval(musicLoopTimer);
+        musicLoopTimer = null;
+        if (audioCtx && musicMaster) {
+          const now = audioCtx.currentTime;
+          musicMaster.gain.cancelScheduledValues(now);
+          musicMaster.gain.setTargetAtTime(0.0001, now, 0.16);
+        }
+      }
+
+      function startSynthLoop() {
+        if (usingMp3 && !mp3Failed) return;
         const ctx = initAudioGraph();
         if (!ctx || !audioEnabled) return;
         if (ctx.state === 'suspended') {
           ctx.resume().then(() => {
-            if (audioEnabled && !musicPlaying) startBgMusicLoop();
+            if (audioEnabled && !musicPlaying && !usingMp3) startSynthLoop();
           }).catch(() => {});
           return;
         }
@@ -2538,29 +2568,111 @@
         updateAudioButtonUI();
       }
 
-      function stopBgMusicLoop() {
-        clearInterval(musicLoopTimer);
-        musicLoopTimer = null;
-        musicPlaying = false;
-        if (audioCtx && musicMaster) {
-          const now = audioCtx.currentTime;
-          musicMaster.gain.cancelScheduledValues(now);
-          musicMaster.gain.setTargetAtTime(0.0001, now, 0.16);
+      function fadeMp3To(targetVol) {
+        if (!bgAudio) return;
+        clearInterval(mp3FadeTimer);
+        const step = targetVol > bgAudio.volume ? 0.045 : -0.06;
+        mp3FadeTimer = setInterval(() => {
+          const next = bgAudio.volume + step;
+          if ((step > 0 && next >= targetVol) || (step < 0 && next <= targetVol)) {
+            bgAudio.volume = Math.max(0, Math.min(1, targetVol));
+            clearInterval(mp3FadeTimer);
+            if (targetVol <= 0.001 && !audioEnabled) bgAudio.pause();
+          } else {
+            bgAudio.volume = Math.max(0, Math.min(1, next));
+          }
+        }, 70);
+      }
+
+      function startMp3() {
+        if (!bgAudio || mp3Failed || !audioEnabled) return false;
+        if (mp3StartAt > 0 && bgAudio.currentTime < 0.25 && bgAudio.readyState >= 1) {
+          try { bgAudio.currentTime = mp3StartAt; } catch (_) {}
         }
+        bgAudio.volume = Math.max(0.01, bgAudio.volume || 0.01);
+        const p = bgAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (!audioEnabled) { bgAudio.pause(); return; }
+            usingMp3 = true;
+            musicPlaying = true;
+            stopSynthLoop();
+            fadeMp3To(MP3_TARGET_VOL);
+            updateAudioButtonUI();
+          }).catch((err) => {
+            if (err && err.name === 'NotAllowedError') {
+              // Autoplay blocked until first user gesture; keep waiting cleanly
+              musicPlaying = false;
+              updateAudioButtonUI();
+            } else if (!mp3Failed) {
+              mp3Failed = true;
+              usingMp3 = false;
+              startSynthLoop();
+            }
+          });
+          return true;
+        }
+        return false;
+      }
+
+      function startBgMusicLoop() {
+        if (!audioEnabled) return;
+        if (bgAudio && !mp3Failed) {
+          startMp3();
+        } else {
+          startSynthLoop();
+        }
+      }
+
+      function stopBgMusicLoop() {
+        musicPlaying = false;
+        clearInterval(mp3FadeTimer);
+        if (bgAudio && !bgAudio.paused) {
+          bgAudio.pause();
+        }
+        stopSynthLoop();
         updateAudioButtonUI();
       }
 
       function setupAutoplayMusic() {
-        // Attempt direct autoplay immediately on page load
-        startBgMusicLoop();
+        const cfg = getMusicConfig();
+        mp3StartAt = cfg.startAt;
+        bgAudio = $('bg-music');
 
-        // Fallback: if browser paused autoplay, unlock cleanly on the very first interaction anywhere
+        if (bgAudio) {
+          bgAudio.volume = 0.01;
+          bgAudio.addEventListener('error', () => {
+            if (mp3Failed) return;
+            mp3Failed = true;
+            usingMp3 = false;
+            if (audioEnabled && !musicPlaying) startSynthLoop();
+          });
+          bgAudio.addEventListener('loadedmetadata', () => {
+            if (mp3StartAt > 0 && mp3StartAt < bgAudio.duration) {
+              try { bgAudio.currentTime = mp3StartAt; } catch (_) {}
+            }
+          });
+          bgAudio.addEventListener('canplay', () => {
+            if (!mp3Failed && audioEnabled && !musicPlaying) {
+              startMp3();
+            }
+          });
+          bgAudio.src = cfg.src;
+          bgAudio.load();
+          startMp3();
+        } else {
+          mp3Failed = true;
+          startSynthLoop();
+        }
+
+        // Unlock cleanly on the very first tap/click anywhere if browser paused autoplay
         const unlock = () => {
           if (!audioEnabled) return;
-          if (!musicPlaying || (audioCtx && audioCtx.state === 'suspended')) {
+          if (!musicPlaying || (usingMp3 && bgAudio && bgAudio.paused) || (!usingMp3 && audioCtx && audioCtx.state === 'suspended')) {
             startBgMusicLoop();
           }
-          if (audioCtx && audioCtx.state === 'running' && musicPlaying) {
+          const ok = (usingMp3 && bgAudio && !bgAudio.paused) || (!usingMp3 && audioCtx && audioCtx.state === 'running' && musicPlaying);
+          if (ok) {
             ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
               document.removeEventListener(ev, unlock, true);
             });
@@ -2575,13 +2687,14 @@
         if (!audioEnabled) return;
         const ctx = ensureAudioCtx();
         if (!ctx || ctx.state !== 'running') return;
+        const scaledVol = usingMp3 ? volume * 0.45 : volume;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(scaledVol, now + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -2600,7 +2713,7 @@
         audioEnabled = !audioEnabled;
         if (audioEnabled) {
           startBgMusicLoop();
-          playChord([523.25, 659.25, 783.99], 0.7);
+          if (!usingMp3) playChord([523.25, 659.25, 783.99], 0.7);
           showToast('Music turned on ♪');
         } else {
           stopBgMusicLoop();

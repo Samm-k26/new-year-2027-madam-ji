@@ -12,16 +12,24 @@ A single-page, mobile-first interactive New Year 2027 starry-night experience ma
 7. **Countdown & Finale** — 3-2-1 countdown into interactive canvas fireworks (`"Happy New Year 2027 Madam Ji"`)
 8. **Hamare Vaade** — Promise & reply card with WhatsApp reply and 1080×1350 PNG download
 
-Includes auto-playing romantic Web Audio API background music (music-box + ambient pad) with a mute/unmute toggle in the top-right corner.
+## Adding Your Own Song (`music.mp3`)
+The app automatically checks for **`music.mp3`** in the same folder as `index.html`:
+- If `music.mp3` exists → plays your song on loop with smooth fade-in and a top-right mute/unmute button (starts automatically on load or on the first tap on mobile browsers).
+- If `music.mp3` is missing → smoothly falls back to the built-in romantic Web Audio music-box melody.
 
-## Optional Customization via URL Params
-By default, it opens directly personalized for **Madam Ji** and **Samyak ❤️** in the **Midnight Gold** theme. Optional query params can override defaults if needed:
-`?wa=91XXXXXXXXXX&theme=rose-night`
+**To upload on GitHub:**
+1. Open the repo on GitHub → click **Add file** → **Upload files**.
+2. Rename your song file to **`music.mp3`** and upload it next to `index.html`.
+3. Click **Commit changes** — done! (Optional: add `&start=30` to the link to start the song at 30 seconds, e.g. `?wa=91XXXXXXXXXX&start=30`.)
 
-Available themes: `midnight-gold`, `rose-night`, `emerald-aurora`, `velvet-ember`.
+## Optional URL Parameters
+- `?wa=91XXXXXXXXXX` — routes Madam Ji's WhatsApp reply directly to your chat without storing your number in the repo.
+- `?start=30` — starts `music.mp3` from a chosen second (e.g., chorus).
+- `?theme=rose-night` — switches theme (`midnight-gold`, `rose-night`, `emerald-aurora`, `velvet-ember`).
+- `?music=https://...` — optional direct audio URL override.
 
 ## Live Direct Link (GitHub Pages)
 After pushing to GitHub:
 1. Open the repository on GitHub → **Settings** → **Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch** → branch `main`, folder `/ (root)`.
-3. Save — GitHub gives you a free direct HTTPS link to share directly with Madam Ji.
+3. Save — share `https://<username>.github.io/<repo-name>/?wa=91XXXXXXXXXX` with Madam Ji.
