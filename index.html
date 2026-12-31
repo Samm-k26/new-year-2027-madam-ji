@@ -1870,9 +1870,604 @@
         transition-duration: 0.15s !important;
       }
     }
+
+    /* ============ MIDNIGHT COUNTDOWN GATE (1 JAN 2027 • 12:00 AM IST) ============ */
+    #nye-gate {
+      display: none;
+    }
+
+    html.nye-gate-locked,
+    html.nye-gate-locked body {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+      height: 100dvh;
+    }
+
+    html.nye-gate-locked .app-shell,
+    html.nye-gate-locked #sky-canvas {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    html.nye-gate-locked #nye-gate,
+    #nye-gate.nye-gate-leaving {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 5vw, 48px);
+      background:
+        radial-gradient(ellipse at 50% 108%, var(--horizon-glow), transparent 56%),
+        radial-gradient(ellipse at 50% 14%, rgba(var(--accent-rgb), 0.1), transparent 48%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      overflow: hidden;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    #nye-gate.nye-gate-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #nye-gate-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nye-gate-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nye-gate-star {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--accent);
+      filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.35));
+      transition: transform 0.6s var(--ease-silk);
+    }
+
+    .nye-gate-star svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    #nye-gate.nye-final-ten .nye-gate-star {
+      animation: nyeStarBreath 1s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(var(--accent-rgb), 0.55));
+    }
+
+    .nye-gate-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    .nye-gate-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 6.8vw, 3.55rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .nye-gate-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .nye-gate-sub {
+      font-family: var(--font-sans);
+      font-size: clamp(0.92rem, 2.7vw, 1.02rem);
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 42ch;
+      text-wrap: balance;
+      margin-bottom: clamp(28px, 5vw, 38px);
+    }
+
+    .nye-timer {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 16px);
+      width: 100%;
+      margin-bottom: 26px;
+      transition: opacity 0.45s var(--ease-silk), transform 0.55s var(--ease-silk);
+    }
+
+    .nye-unit {
+      flex: 0 1 116px;
+      min-width: clamp(68px, 21vw, 98px);
+      padding: clamp(18px, 3.8vw, 26px) clamp(8px, 2vw, 14px) clamp(12px, 2.8vw, 16px);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 232, 0.08),
+        0 18px 42px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nye-unit[hidden] {
+      display: none !important;
+    }
+
+    .nye-digits {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 8.2vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      transition: transform 0.24s var(--ease-silk), color 0.35s ease;
+    }
+
+    .nye-digits.nye-tick {
+      transform: translateY(-2px) scale(1.03);
+      color: var(--accent-soft);
+    }
+
+    .nye-label {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .nye-sep {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 5vw, 2.4rem);
+      color: rgba(var(--accent-rgb), 0.5);
+      align-self: center;
+      padding-bottom: 18px;
+      line-height: 1;
+    }
+
+    .nye-sep[hidden] {
+      display: none !important;
+    }
+
+    #nye-gate.nye-final-ten .nye-unit-sec {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 232, 0.14),
+        0 18px 46px rgba(var(--accent-rgb), 0.16);
+    }
+
+    #nye-gate.nye-final-ten .nye-unit-sec .nye-digits {
+      color: var(--accent);
+    }
+
+    .nye-gate-hint {
+      min-height: 1.6em;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--accent-soft);
+      opacity: 0.88;
+      margin-bottom: 24px;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-silk);
+    }
+
+    .nye-gate-hint.nye-nudge {
+      transform: scale(1.025);
+    }
+
+    .nye-gate-divider {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.42), transparent);
+      margin-bottom: 16px;
+    }
+
+    .nye-gate-meta {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      line-height: 1.75;
+    }
+
+    .nye-celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 22px;
+      animation: nyeStarBloom 0.8s var(--ease-silk) both;
+    }
+
+    .nye-celebration-year {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 14vw, 5.5rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nye-celebration-msg {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.35rem, 4.4vw, 1.8rem);
+      color: var(--text-main);
+    }
+
+    #nye-gate.nye-unlocked .nye-timer,
+    #nye-gate.nye-unlocked .nye-gate-hint,
+    #nye-gate.nye-unlocked .nye-gate-sub {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    #nye-gate.nye-unlocked .nye-celebration {
+      display: flex;
+    }
+
+    @keyframes nyeStarBreath {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(12deg); }
+    }
+
+    @keyframes nyeStarBloom {
+      0% { opacity: 0; transform: translateY(14px) scale(0.93); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
+  <script>
+    (function () {
+      try {
+        var tp = new URLSearchParams(window.location.search).get('theme');
+        if (tp === 'midnight-gold' || tp === 'rose-night' || tp === 'emerald-aurora' || tp === 'velvet-ember') {
+          document.documentElement.setAttribute('data-theme', tp);
+        }
+      } catch (_) {}
+      var target = Date.parse('2027-01-01T00:00:00+05:30');
+      window.__nyeGateTarget = target;
+      window.__nyeGateLocked = Date.now() < target;
+      if (window.__nyeGateLocked) {
+        document.documentElement.classList.add('nye-gate-locked');
+      }
+    })();
+  </script>
 </head>
 <body>
+  <div id="nye-gate" role="dialog" aria-modal="true" aria-labelledby="nye-gate-title">
+    <canvas id="nye-gate-canvas" aria-hidden="true"></canvas>
+    <div class="nye-gate-inner">
+      <div class="nye-gate-star" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="currentColor">
+          <path d="M32 4l6.2 21.8L60 32l-21.8 6.2L32 60l-6.2-21.8L4 32l21.8-6.2z"/>
+        </svg>
+      </div>
+      <p class="nye-gate-eyebrow">New Year Eve &bull; 2026</p>
+      <h2 class="nye-gate-title" id="nye-gate-title">12 baje milte hain, <em id="nye-gate-name">Madam Ji</em></h2>
+      <p class="nye-gate-sub">Kuch khaas baatein naye saal ke liye rakhi hain. Jese hi 12:00 bajenge, ye khud khul jayega.</p>
+
+      <div class="nye-timer" id="nye-timer" aria-live="off" aria-label="Countdown to midnight 1 January 2027 IST">
+        <div class="nye-unit" id="nye-unit-days" hidden>
+          <span class="nye-digits" id="nye-days">00</span>
+          <span class="nye-label">Days</span>
+        </div>
+        <span class="nye-sep" id="nye-sep-days" aria-hidden="true" hidden>:</span>
+        <div class="nye-unit">
+          <span class="nye-digits" id="nye-hours">00</span>
+          <span class="nye-label">Hours</span>
+        </div>
+        <span class="nye-sep" aria-hidden="true">:</span>
+        <div class="nye-unit">
+          <span class="nye-digits" id="nye-mins">00</span>
+          <span class="nye-label">Minutes</span>
+        </div>
+        <span class="nye-sep" aria-hidden="true">:</span>
+        <div class="nye-unit nye-unit-sec">
+          <span class="nye-digits" id="nye-secs">00</span>
+          <span class="nye-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="nye-celebration" aria-live="polite">
+        <div class="nye-celebration-year">2027</div>
+        <div class="nye-celebration-msg" id="nye-celeb-msg">Happy New Year 2027, Madam Ji</div>
+      </div>
+
+      <p class="nye-gate-hint" id="nye-gate-hint" aria-live="polite"></p>
+      <div class="nye-gate-divider" aria-hidden="true"></div>
+      <p class="nye-gate-meta">Unlocks at 12:00 AM IST &bull; 1 January 2027<br />With warmth, <span id="nye-gate-from">Samyak</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var gate = document.getElementById('nye-gate');
+      if (!gate) return;
+      if (!window.__nyeGateLocked) {
+        gate.remove();
+        return;
+      }
+
+      var target = window.__nyeGateTarget || Date.parse('2027-01-01T00:00:00+05:30');
+      var params = new URLSearchParams(window.location.search);
+      var toName = (params.get('to') || 'Madam Ji').trim().slice(0, 32) || 'Madam Ji';
+      var fromName = (params.get('from') || 'Samyak').trim().slice(0, 28) || 'Samyak';
+
+      document.getElementById('nye-gate-name').textContent = toName;
+      document.getElementById('nye-gate-from').textContent = fromName;
+      document.getElementById('nye-celeb-msg').textContent = 'Happy New Year 2027, ' + toName;
+
+      var appShell = null;
+      function setUnderlyingInert(isInert) {
+        if (!appShell) appShell = document.querySelector('.app-shell');
+        if (!appShell) return;
+        appShell.inert = isInert;
+        if (isInert) appShell.setAttribute('aria-hidden', 'true');
+        else appShell.removeAttribute('aria-hidden');
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          if (window.__nyeGateLocked) setUnderlyingInert(true);
+        });
+      } else {
+        setUnderlyingInert(true);
+      }
+
+      var unitDays = document.getElementById('nye-unit-days');
+      var sepDays = document.getElementById('nye-sep-days');
+      var elDays = document.getElementById('nye-days');
+      var elHours = document.getElementById('nye-hours');
+      var elMins = document.getElementById('nye-mins');
+      var elSecs = document.getElementById('nye-secs');
+      var elHint = document.getElementById('nye-gate-hint');
+      var elTitle = document.getElementById('nye-gate-title');
+
+      var quips = [
+        'Bas thoda sa intezaar aur — 12 baje khul jayega.',
+        'Naye saal ke pehle pal ka intezaar hai.'
+      ];
+      var quipIdx = 0;
+      var hintResetTimer = null;
+      var timerHandle = null;
+      var unlocked = false;
+      var lastSec = -1;
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+      // Ambient starry sky + gentle gold bursts
+      var canvas = document.getElementById('nye-gate-canvas');
+      var ctx = canvas.getContext('2d');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, DPR = 1, rafId = 0;
+      var stars = [];
+      var sparks = [];
+
+      function getAccentColor() {
+        var cs = getComputedStyle(document.documentElement);
+        return (cs.getPropertyValue('--accent') || '#f2c66d').trim();
+      }
+      function getStarColor() {
+        var cs = getComputedStyle(document.documentElement);
+        return (cs.getPropertyValue('--star-color') || '#fff3d1').trim();
+      }
+
+      function resizeGateCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        stars = Array.from({ length: Math.min(90, Math.floor((W * H) / 11000) + 28) }, function () {
+          return {
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.6 + Math.random() * 1.45,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.012 + Math.random() * 0.02,
+            alpha: 0.25 + Math.random() * 0.6
+          };
+        });
+      }
+
+      function burstStars(x, y, count) {
+        if (reducedMotion) return;
+        var accent = getAccentColor();
+        var starCol = getStarColor();
+        for (var i = 0; i < count; i++) {
+          var a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          var s = 0.9 + Math.random() * 3.4;
+          sparks.push({
+            x: x, y: y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s - 0.3,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.016,
+            size: 1.2 + Math.random() * 2,
+            color: Math.random() > 0.4 ? accent : starCol
+          });
+        }
+      }
+
+      function renderGate() {
+        ctx.clearRect(0, 0, W, H);
+        var starCol = getStarColor();
+        ctx.fillStyle = starCol;
+        stars.forEach(function (st) {
+          if (!reducedMotion) st.phase += st.speed;
+          ctx.globalAlpha = st.alpha * (0.45 + 0.55 * Math.sin(st.phase));
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.03;
+          sp.vx *= 0.985;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!reducedMotion) rafId = requestAnimationFrame(renderGate);
+      }
+
+      resizeGateCanvas();
+      window.addEventListener('resize', resizeGateCanvas);
+      renderGate();
+
+      gate.addEventListener('pointerdown', function (e) {
+        if (unlocked) return;
+        burstStars(e.clientX, e.clientY, 14);
+        if (Date.now() < target - 10000) {
+          elHint.textContent = quips[quipIdx % quips.length];
+          quipIdx++;
+          elHint.classList.remove('nye-nudge');
+          void elHint.offsetWidth;
+          elHint.classList.add('nye-nudge');
+          clearTimeout(hintResetTimer);
+          hintResetTimer = setTimeout(function () {
+            if (!unlocked && Date.now() < target - 10000) elHint.textContent = '';
+          }, 2600);
+        }
+      });
+
+      function finishUnlock() {
+        if (unlocked) return;
+        unlocked = true;
+        clearTimeout(timerHandle);
+        clearTimeout(hintResetTimer);
+        gate.classList.remove('nye-final-ten');
+        gate.classList.add('nye-unlocked');
+        var eb = gate.querySelector('.nye-gate-eyebrow');
+        if (eb) eb.textContent = '1 January 2027 \u2022 12:00 AM';
+        elTitle.textContent = 'Midnight has arrived';
+        burstStars(W * 0.5, H * 0.44, 52);
+        setTimeout(function () { burstStars(W * 0.3, H * 0.32, 32); }, 240);
+        setTimeout(function () { burstStars(W * 0.7, H * 0.36, 32); }, 440);
+
+        setTimeout(function () {
+          window.__nyeGateLocked = false;
+          setUnderlyingInert(false);
+          document.documentElement.classList.remove('nye-gate-locked');
+          gate.classList.add('nye-gate-leaving');
+          window.dispatchEvent(new Event('resize'));
+          if (typeof window.__nyeOnUnlock === 'function') {
+            window.__nyeOnUnlock();
+          }
+          setTimeout(function () {
+            cancelAnimationFrame(rafId);
+            window.removeEventListener('resize', resizeGateCanvas);
+            document.removeEventListener('visibilitychange', onVisChange);
+            if (gate.parentNode) gate.parentNode.removeChild(gate);
+          }, 960);
+        }, 1650);
+      }
+
+      function tick() {
+        if (unlocked) return;
+        var rem = target - Date.now();
+        if (rem <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMins.textContent = '00';
+          elSecs.textContent = '00';
+          finishUnlock();
+          return;
+        }
+        var totalSec = Math.ceil(rem / 1000);
+        var d = Math.floor(totalSec / 86400);
+        var h = Math.floor((totalSec % 86400) / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+
+        if (d > 0) {
+          unitDays.hidden = false;
+          sepDays.hidden = false;
+          elDays.textContent = pad(d);
+        } else {
+          unitDays.hidden = true;
+          sepDays.hidden = true;
+        }
+        elHours.textContent = pad(h);
+        elMins.textContent = pad(m);
+        elSecs.textContent = pad(s);
+
+        if (s !== lastSec) {
+          lastSec = s;
+          elSecs.classList.remove('nye-tick');
+          void elSecs.offsetWidth;
+          elSecs.classList.add('nye-tick');
+          setTimeout(function () { elSecs.classList.remove('nye-tick'); }, 220);
+        }
+
+        if (rem <= 10000) {
+          gate.classList.add('nye-final-ten');
+          elHint.textContent = 'Bas kuch hi pal... 2027 aa raha hai.';
+        }
+
+        var nextDelay = rem <= 1000 ? Math.max(20, rem) : ((rem % 1000) || 1000) + 12;
+        timerHandle = setTimeout(tick, Math.min(1020, nextDelay));
+      }
+
+      function onVisChange() {
+        if (!document.hidden && !unlocked) {
+          clearTimeout(timerHandle);
+          tick();
+        }
+      }
+      document.addEventListener('visibilitychange', onVisChange);
+      tick();
+    })();
+  </script>
   <audio id="bg-music" loop preload="auto" playsinline></audio>
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
@@ -4087,7 +4682,15 @@
         initScreen8();
 
         startExperience(parseSurpriseData());
-        setupAutoplayMusic();
+        if (!window.__nyeGateLocked) {
+          setupAutoplayMusic();
+        } else {
+          window.__nyeOnUnlock = () => {
+            setupAutoplayMusic();
+            resizeSky();
+            resizeFireworks();
+          };
+        }
       }
 
       if (document.readyState === 'loading') {
